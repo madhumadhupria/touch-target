@@ -1,3 +1,16 @@
+body.theme-dark {
+  --text-primary: #fff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --border-surface: rgba(180, 194, 223, 0.2);
+  --border-selection: rgba(204, 230, 255, 0.4);
+  --bg-selection: rgba(69, 155, 242, 0.3);
+  --bg-pressed: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(215, 226, 241, 0.2);
+  --surface: #232936;
+  --btn-bg: transparent;
+  --b-open-bg: rgba(69, 155, 242, 0.3);
+}
+
 :root {
   --text-primary: #363636;
   --text-secondary: rgba(54, 54, 54, 0.75);
@@ -7,6 +20,9 @@
   --bg-pressed: rgba(0, 0, 0, 0.1);
   --border-light: rgba(0, 0, 0, 0.1);
   --shadow: 0 0 16px 0 rgba(0, 0, 0, 0.2);
+  --surface: #fff;
+  --btn-bg: #fff;
+  --b-open-bg: #ebf7fc;
   --font: "Artifakt Element", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -108,7 +124,7 @@ html, body {
 
 .menu {
   position: relative;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border-surface);
   border-radius: 12px;
   overflow: hidden;
@@ -156,7 +172,7 @@ html, body {
 
 /* Option B: the whole 62x72 button reacts */
 .opt-b .hero-btn {
-  background: #fff;
+  background: var(--btn-bg);
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 0 4px 4px;
@@ -166,7 +182,7 @@ html, body {
   border-radius: 8px;
 }
 .opt-b .hero-btn.is-open {
-  background: #ebf7fc;
+  background: var(--b-open-bg);
   border-color: var(--border-selection);
   border-radius: 8px;
 }
@@ -241,3 +257,11 @@ body.no-scrim .menu-shadow { display: none; }
   .seg-btn { padding: 0 8px; }
   .stats span { display: none; }
 }
+
+/* Dark blue: no scrim layer; elevation shadow sits on the menu itself (as in Figma) */
+body.theme-dark .menu-shadow { display: none; }
+body.theme-dark .menu { box-shadow: var(--shadow); }
+.scrim-toggle.is-disabled { opacity: 0.4; cursor: default; }
+
+/* Figma stacks hero / divider / list with a 2px gap */
+.more-pad > .divider:first-child + .group-title { margin-top: 2px; }

@@ -22,11 +22,13 @@
   let toastTimer = 0;
 
   const hero = [
-    { id: 'info', label: 'Info', icon: 'icons/info.svg' },
-    { id: 'edit', label: 'Edit', icon: 'icons/edit.svg' },
-    { id: 'delete', label: 'Delete', icon: 'icons/trash.svg' },
-    { id: 'more', label: 'More', icon: 'icons/more.svg' },
+    { id: 'info', label: 'Info', icon: 'info.svg' },
+    { id: 'edit', label: 'Edit', icon: 'edit.svg' },
+    { id: 'delete', label: 'Delete', icon: 'trash.svg' },
+    { id: 'more', label: 'More', icon: 'more.svg' },
   ];
+
+  const iconUrl = (name) => (document.body.classList.contains('theme-dark') ? 'icons/dark/' : 'icons/') + name;
 
   function bump(key) {
     stats[key]++;
@@ -44,7 +46,7 @@
     const r = document.createElement('div');
     r.className = 'row';
     r.dataset.action = text;
-    r.innerHTML = `<img src="${icon}" alt=""><span>${text}</span>`;
+    r.innerHTML = `<img src="${iconUrl(icon)}" alt=""><span>${text}</span>`;
     return r;
   }
   function title(text) {
@@ -78,7 +80,7 @@
       b.className = 'hero-btn';
       b.dataset.action = h.id;
       b.innerHTML =
-        `<span class="icon-btn"><img src="${h.icon}" alt=""></span><span class="label">${h.label}</span>`;
+        `<span class="icon-btn"><img src="${iconUrl(h.icon)}" alt=""></span><span class="label">${h.label}</span>`;
       if (h.id === 'more') moreBtn = b;
       heroEl.appendChild(b);
     }
@@ -92,11 +94,11 @@
     pad.append(
       divider(false),
       title('Apply to all (8)'),
-      row('icons/markup.svg', 'Markups'),
-      row('icons/duplicate.svg', 'Duplicate'),
+      row('markup.svg', 'Markups'),
+      row('duplicate.svg', 'Duplicate'),
       divider(true),
       title('Issues (6)'),
-      row('icons/copy.svg', 'Copy'),
+      row('copy.svg', 'Copy'),
     );
     inner.appendChild(pad);
     more.appendChild(inner);
@@ -227,6 +229,13 @@
   }));
   document.getElementById('scrim').addEventListener('change', (e) => {
     document.body.classList.toggle('no-scrim', !e.target.checked);
+  });
+  document.getElementById('dark').addEventListener('change', (e) => {
+    document.body.classList.toggle('theme-dark', e.target.checked);
+    const scrim = document.getElementById('scrim');
+    scrim.disabled = e.target.checked; // dark blue never has a scrim
+    document.getElementById('scrim-label').classList.toggle('is-disabled', e.target.checked);
+    closeMenu();
   });
   document.getElementById('reset').addEventListener('click', () => {
     for (const k of Object.keys(stats)) { stats[k] = 0; statEls[k].textContent = '0'; }
