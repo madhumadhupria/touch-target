@@ -201,7 +201,7 @@
     if (action === 'more') {
       expand();
     } else {
-      say(`${action[0].toUpperCase()}${action.slice(1)} tapped`);
+      if (action === 'Markups') window.TTG?.showToolbar?.();
       closeMenu();
     }
   }

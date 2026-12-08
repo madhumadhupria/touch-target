@@ -36,7 +36,7 @@
   };
 
   let selected = 'markup';
-  let collapsed = false;
+  let hidden = false;
   let toolbar = null;   // { wrap, el }
   let flyout = null;    // { wrap, el, owner }
 
@@ -68,7 +68,8 @@
   }
 
   function buildToolbar() {
-    if (toolbar) toolbar.wrap.remove();
+    if (toolbar) { toolbar.wrap.remove(); toolbar = null; }
+    if (hidden) return;
     const wrap = document.createElement('div');
     wrap.className = 'tb-wrap';
     const scrim = document.createElement('div');
@@ -76,10 +77,8 @@
     const el = document.createElement('div');
     el.className = 'toolbar';
 
-    el.classList.toggle('is-collapsed', collapsed);
     for (const it of ITEMS) {
       if (it.lightOnly && dark()) continue;
-      if (collapsed && it.id !== 'caret') continue;
       if (it.kind === 'divider') {
         const d = document.createElement('div');
         d.className = 'tb-divider';
@@ -192,7 +191,7 @@
     window.TTG.bump('taps');
     const kind = b.dataset.kind;
     if (b.dataset.id === 'caret') {
-      collapsed = !collapsed;
+      hidden = true;           // caret hides the toolbar completely
       closeFlyout();
       buildToolbar();
       return;
@@ -210,5 +209,6 @@
   });
 
   document.addEventListener('ttg-theme', () => { closeFlyout(); buildToolbar(); });
+  window.TTG.showToolbar = () => { if (hidden) { hidden = false; buildToolbar(); } };
   buildToolbar();
 })();
