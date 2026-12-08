@@ -80,7 +80,8 @@ html, body {
 .stage {
   position: fixed;
   inset: 36px 0 0 0;
-  background: #fff url("drawing.jpg") center top / cover no-repeat;
+  background: #fff;
+  overflow: hidden;
   touch-action: none;
   display: flex;
   align-items: center;
@@ -391,3 +392,26 @@ body.theme-dark { --icon-default: #fff; --fly-border: rgba(215, 226, 241, 0.2); 
 .stats { display: none; }
 /* Collapsed toolbar: only the caret remains, pointing down */
 .toolbar.is-collapsed .tb-btn[data-id="caret"] .ic img { transform: rotate(180deg); }
+
+/* ---------- zoomable sheet ---------- */
+.sheet {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  max-width: none;
+  will-change: transform;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.zoom-ctl {
+  position: absolute; left: 16px; bottom: 16px;
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--border-surface); border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden; z-index: 300;
+}
+.zoom-ctl button {
+  width: 44px; height: 44px; border: 0; background: #fff; color: #363636;
+  font: 500 22px/1 var(--font); cursor: pointer; touch-action: manipulation;
+}
+.zoom-ctl button + button { border-top: 1px solid rgba(0, 0, 0, 0.1); }
+.zoom-ctl button:active { background: rgba(0, 0, 0, 0.1); }

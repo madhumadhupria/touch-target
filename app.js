@@ -5,7 +5,6 @@
   const BAR_H = 36;
 
   const stage = document.getElementById('stage');
-  const hint = document.getElementById('hint');
   const segBtns = [...document.querySelectorAll('.seg-btn')];
   const stats = { opens: 0, taps: 0, dismiss: 0 };
   const statEls = {
@@ -121,7 +120,6 @@
     closeMenu();
     menu = buildMenu(x, y);
     bump('opens');
-    hint.classList.add('is-hidden');
   }
   function closeMenu() {
     if (!menu) return;
@@ -134,7 +132,7 @@
     menu.moreBtn.classList.add('is-open');
   }
 
-  window.TTG = { bump, say, isDark: () => document.body.classList.contains('theme-dark') };
+  window.TTG = { bump, say, cancelLongPress: () => cancelLP(), isDark: () => document.body.classList.contains('theme-dark') };
 
   /* ---------- long press on the stage ---------- */
   let lp = null;
@@ -234,6 +232,5 @@
   document.getElementById('reset').addEventListener('click', () => {
     for (const k of Object.keys(stats)) { stats[k] = 0; statEls[k].textContent = '0'; }
     closeMenu();
-    hint.classList.remove('is-hidden');
   });
 })();
