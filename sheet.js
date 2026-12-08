@@ -102,15 +102,6 @@
   ['gesturestart', 'gesturechange', 'gestureend'].forEach((t) =>
     document.addEventListener(t, (e) => e.preventDefault()));
 
-  /* +/- buttons */
-  document.getElementById('zoom-ctl').addEventListener('pointerdown', (e) => e.stopPropagation());
-  document.getElementById('zoom-ctl').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const r = rect();
-    zoomAt(r.width / 2, r.height / 2, b.dataset.z === 'in' ? 1.4 : 1 / 1.4);
-  });
-
   function init() { iw = img.naturalWidth; ih = img.naturalHeight; img.style.width = iw + 'px'; img.style.height = ih + 'px'; fit(); }
   if (img.complete && img.naturalWidth) init(); else img.addEventListener('load', init);
   window.addEventListener('resize', () => { if (iw) fit(); });
