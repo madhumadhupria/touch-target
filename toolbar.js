@@ -12,9 +12,9 @@
     { id: 'markup', kind: 'tool', icon: 'markup', selected: true },
     { id: 'favorites', kind: 'row' },
     { id: 'squiggle', kind: 'tool', icon: 'squiggle' },
-    { id: 'check', kind: 'tool', icon: 'check', hold: 'check' },
+    { id: 'check', kind: 'tool', icon: 'check', hold: 'shapes' },
     { id: 'callout', kind: 'tool', icon: 'callout' },
-    { id: 'square', kind: 'tool', icon: 'square', hold: 'square' },
+    { id: 'square', kind: 'tool', icon: 'square', hold: 'measure' },
     { kind: 'divider' },
     { id: 'pen', kind: 'tool', icon: 'pen', special: 'pen' },
     { id: 'photos', kind: 'tool', icon: 'photos', special: 'photos' },
@@ -29,10 +29,10 @@
 
   // Flyouts (light/dark share the same layout)
   const FLYOUTS = {
-    // square icon button
-    square: { items: ['callout', 'cloud', 'text', 'measure'] },
     // checkmark icon button
-    check: { items: ['star', '|', 'distance', 'lineloose', 'freeform', 'polygon', 'rectarea', '|', 'rulerslide'], center: true },
+    shapes: { items: ['callout', 'cloud', 'text', 'measure'] },
+    // square icon button
+    measure: { items: ['star', '|', 'distance', 'lineloose', 'freeform', 'polygon', 'rectarea', '|', 'rulerslide'], center: true },
   };
 
   let selected = 'markup';
