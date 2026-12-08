@@ -154,7 +154,7 @@ html, body {
   cursor: pointer;
   touch-action: none;
 }
-.hero-btn .label { font-size: 12px; line-height: 1.2; font-weight: 500; }
+.hero-btn .label { font-size: 12px; line-height: 1.2; font-weight: 400; }
 .hero-btn .icon-btn {
   width: 44px; height: 44px;
   border: 1px solid rgba(255, 255, 255, 0);
@@ -211,7 +211,7 @@ html, body {
   font-size: 14px;
   line-height: 18px;
   height: 34px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-secondary);
   border-radius: 6px;
   white-space: nowrap;
@@ -225,7 +225,7 @@ html, body {
   border-radius: 8px;
   font-size: 14px;
   line-height: 20px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-primary);
   cursor: pointer;
   touch-action: none;
@@ -260,8 +260,10 @@ body.no-scrim .menu-shadow { display: none; }
 
 /* Dark blue: no scrim layer; elevation shadow sits on the menu itself (as in Figma) */
 body.theme-dark .menu-shadow { display: none; }
-body.theme-dark .menu { box-shadow: var(--shadow); }
 .scrim-toggle.is-disabled { opacity: 0.4; cursor: default; }
 
 /* Figma stacks hero / divider / list with a 2px gap */
 .more-pad > .divider:first-child + .group-title { margin-top: 2px; }
+
+/* Default elevation shadow always sits on the menu; the scrim layer is stacked beneath it. */
+.menu { box-shadow: var(--shadow); }
