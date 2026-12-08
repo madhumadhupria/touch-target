@@ -298,9 +298,9 @@ body.theme-dark { --icon-default: #fff; --fly-border: rgba(215, 226, 241, 0.2); 
 
 .tb-wrap {
   position: fixed;
-  left: 50%;
+  right: 24px;
   top: calc(36px + (100% - 36px) / 2);
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   z-index: 400;
   max-height: calc(100% - 36px - 16px);
 }

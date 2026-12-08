@@ -143,8 +143,9 @@
     const vh = window.innerHeight;
     const spaceRight = vw - EDGE - (tb.right + FLYOUT_GAP);
     const spaceLeft = tb.left - FLYOUT_GAP - EDGE;
-    let side = 'right';
-    if (fw > spaceRight) side = fw <= spaceLeft || spaceLeft > spaceRight ? 'left' : 'right';
+    // toolbar sits on the right edge, so prefer opening toward the left
+    let side = 'left';
+    if (fw > spaceLeft) side = fw <= spaceRight || spaceRight > spaceLeft ? 'right' : 'left';
     const room = side === 'right' ? spaceRight : spaceLeft;
     let width = fw;
     if (fw > room) {            // not enough room on either side: keep the 8px gap, make it scrollable
