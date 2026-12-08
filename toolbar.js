@@ -23,8 +23,8 @@
     { id: 'pointer', kind: 'tool', icon: 'pointer' },
     { id: 'fill', kind: 'action', special: 'fill' },
     { id: 'undo', kind: 'action', icon: 'undo' },
-    { kind: 'divider', lightOnly: true },
-    { id: 'caret', kind: 'action', icon: 'caret', lightOnly: true },
+    { kind: 'divider' },
+    { id: 'caret', kind: 'action', icon: 'caret' },
   ];
 
   // Flyouts (light/dark share the same layout)
@@ -209,6 +209,6 @@
     if (kind === 'tool') setSelected(b.dataset.id);
   });
 
-  document.addEventListener('ttg-theme', () => { closeFlyout(); if (dark()) collapsed = false; buildToolbar(); });
+  document.addEventListener('ttg-theme', () => { closeFlyout(); buildToolbar(); });
   buildToolbar();
 })();
