@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Touch target test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="seg" role="tablist" aria-label="Menu option">
+    <button class="seg-btn is-active" data-option="a" role="tab" aria-selected="true">Option A</button>
+    <button class="seg-btn" data-option="b" role="tab" aria-selected="false">Option B</button>
+  </div>
+  <div class="stats" aria-live="off">
+    <span>Opens <b id="s-opens">0</b></span>
+    <span>Taps <b id="s-taps">0</b></span>
+    <span>Dismissed <b id="s-dismiss">0</b></span>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </div>
+</header>
+<main class="stage" id="stage">
+  <p class="hint" id="hint">Long press anywhere to open the menu</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
