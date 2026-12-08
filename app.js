@@ -225,6 +225,9 @@
     });
     closeMenu();
   }));
+  document.getElementById('scrim').addEventListener('change', (e) => {
+    document.body.classList.toggle('no-scrim', !e.target.checked);
+  });
   document.getElementById('reset').addEventListener('click', () => {
     for (const k of Object.keys(stats)) { stats[k] = 0; statEls[k].textContent = '0'; }
     closeMenu();
