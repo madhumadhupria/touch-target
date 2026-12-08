@@ -2,13 +2,13 @@ body.theme-dark {
   --text-primary: #fff;
   --text-secondary: rgba(255, 255, 255, 0.7);
   --border-surface: rgba(180, 194, 223, 0.2);
-  --border-selection: rgba(204, 230, 255, 0.4);
-  --bg-selection: rgba(69, 155, 242, 0.3);
+  --border-selection: rgba(205, 234, 247, 0.4);
+  --bg-selection: rgba(56, 171, 223, 0.3);
   --bg-pressed: rgba(255, 255, 255, 0.12);
   --border-light: rgba(215, 226, 241, 0.2);
   --surface: #232936;
   --btn-bg: transparent;
-  --b-open-bg: rgba(69, 155, 242, 0.3);
+  --b-open-bg: rgba(56, 171, 223, 0.3);
 }
 
 :root {
