@@ -383,3 +383,6 @@ body.theme-dark { --icon-default: #fff; --fly-border: rgba(215, 226, 241, 0.2); 
 
 .flyout { scrollbar-width: none; }
 .flyout::-webkit-scrollbar { display: none; }
+
+/* Flyout internal padding: 4px on every side */
+.flyout { padding: 4px; }
