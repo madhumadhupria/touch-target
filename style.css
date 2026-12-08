@@ -91,13 +91,15 @@ html, body {
   to   { opacity: 1; transform: scale(1); }
 }
 
-/* Separate shadow layer: 8px beyond the menu on every side, follows its size. */
+/* Separate shadow ("scrim layer" in Figma): 8px beyond the menu on every side, follows its size. */
 .menu-shadow {
   position: absolute;
   inset: -8px;
-  background: #fff;
-  border-radius: 20px; /* 12px menu radius + 8px offset */
-  box-shadow: var(--shadow);
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(130, 130, 130, 0.35);
+  border-radius: 8px;
+  opacity: 0.18;
+  filter: blur(17.5px); /* Figma layer blur 35 = CSS blur(35 / 2) */
   pointer-events: none;
 }
 
