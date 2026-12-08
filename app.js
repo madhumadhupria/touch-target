@@ -95,7 +95,7 @@
 
     el.append(heroEl, more);
     wrap.append(shadow, el);
-    stage.appendChild(wrap);
+    document.body.appendChild(wrap);
 
     // Position using the *expanded* size so the menu never jumps when it grows.
     el.classList.add('no-anim', 'is-expanded');

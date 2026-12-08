@@ -106,7 +106,7 @@ html, body {
 /* ---------- menu wrapper + separate shadow ---------- */
 .menu-wrap {
   position: fixed;
-  z-index: 500;
+  z-index: 2000;
   touch-action: none;
   animation: pop 0.12s ease-out;
 }
