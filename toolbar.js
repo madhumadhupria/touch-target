@@ -36,6 +36,7 @@
   };
 
   let selected = 'markup';
+  let collapsed = false;
   let toolbar = null;   // { wrap, el }
   let flyout = null;    // { wrap, el, owner }
 
@@ -75,8 +76,10 @@
     const el = document.createElement('div');
     el.className = 'toolbar';
 
+    el.classList.toggle('is-collapsed', collapsed);
     for (const it of ITEMS) {
       if (it.lightOnly && dark()) continue;
+      if (collapsed && it.id !== 'caret') continue;
       if (it.kind === 'divider') {
         const d = document.createElement('div');
         d.className = 'tb-divider';
@@ -188,20 +191,24 @@
     if (!b) return;
     window.TTG.bump('taps');
     const kind = b.dataset.kind;
+    if (b.dataset.id === 'caret') {
+      collapsed = !collapsed;
+      closeFlyout();
+      buildToolbar();
+      return;
+    }
     if (b.dataset.hold) {
       if (flyout && flyout.owner === b) closeFlyout();
       else openFlyout(b.dataset.hold, b);
       return;
     }
     if (kind === 'fly') {
-      window.TTG.say(`${b.dataset.id} tool`);
-      closeFlyout();
+        closeFlyout();
       return;
     }
     if (kind === 'tool') setSelected(b.dataset.id);
-    window.TTG.say(`${b.dataset.id} tapped`);
   });
 
-  document.addEventListener('ttg-theme', () => { closeFlyout(); buildToolbar(); });
+  document.addEventListener('ttg-theme', () => { closeFlyout(); if (dark()) collapsed = false; buildToolbar(); });
   buildToolbar();
 })();

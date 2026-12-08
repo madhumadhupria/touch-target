@@ -13,13 +13,9 @@
     taps: document.getElementById('s-taps'),
     dismiss: document.getElementById('s-dismiss'),
   };
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  document.body.appendChild(toast);
 
   let option = 'a';
   let menu = null;      // { wrap, el, more, moreBtn }
-  let toastTimer = 0;
 
   const hero = [
     { id: 'info', label: 'Info', icon: 'info.svg' },
@@ -34,12 +30,7 @@
     stats[key]++;
     statEls[key].textContent = stats[key];
   }
-  function say(msg) {
-    toast.textContent = msg;
-    toast.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 900);
-  }
+  function say() { /* toast notifications intentionally disabled */ }
 
   /* ---------- build menu ---------- */
   function row(icon, text) {

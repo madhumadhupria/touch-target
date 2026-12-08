@@ -386,3 +386,8 @@ body.theme-dark { --icon-default: #fff; --fly-border: rgba(215, 226, 241, 0.2); 
 
 /* Flyout internal padding: 4px on every side */
 .flyout { padding: 4px; }
+
+/* Stats and reset are hidden in the header */
+.stats { display: none; }
+/* Collapsed toolbar: only the caret remains, pointing down */
+.toolbar.is-collapsed .tb-btn[data-id="caret"] .ic img { transform: rotate(180deg); }
