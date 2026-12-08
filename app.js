@@ -143,6 +143,8 @@
     menu.moreBtn.classList.add('is-open');
   }
 
+  window.TTG = { bump, say, isDark: () => document.body.classList.contains('theme-dark') };
+
   /* ---------- long press on the stage ---------- */
   let lp = null;
   function cancelLP() {
@@ -236,6 +238,7 @@
     scrim.disabled = e.target.checked; // dark blue never has a scrim
     document.getElementById('scrim-label').classList.toggle('is-disabled', e.target.checked);
     closeMenu();
+    document.dispatchEvent(new Event('ttg-theme'));
   });
   document.getElementById('reset').addEventListener('click', () => {
     for (const k of Object.keys(stats)) { stats[k] = 0; statEls[k].textContent = '0'; }
